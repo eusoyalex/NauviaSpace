@@ -1,0 +1,193 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSectionId(sectionId) {
+      return sectionId is string && sectionId in [
+        'courses',
+        'curriculum',
+        'dailyKit',
+        'expenses',
+        'birthdays',
+        'body',
+        'health',
+        'exams',
+        'tasks',
+        'todos',
+        'pomodoro'
+      ];
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidStringList(arr, maxItems) {
+      return arr is list
+        && arr.size() <= maxItems
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 64));
+    }
+
+    function isValidSettingsMap(s) {
+      return s is map
+        && s.keys().hasOnly([
+          'theme',
+          'spaceName',
+          'defaultMinGrade',
+          'cycleGoalAverage',
+          'cycleGoalLabel',
+          'showSunday',
+          'examWeekMode',
+          'lastBackupAt',
+          'birthdayNotifiedKeys'
+        ])
+        && (!('spaceName' in s) || (s.spaceName is string && s.spaceName.size() <= 80))
+        && (!('theme' in s) || (s.theme is string && s.theme in ['nauvia', 'papel', 'negro', 'azul']))
+        && (!('defaultMinGrade' in s) || (s.defaultMinGrade is number && s.defaultMinGrade >= 0 && s.defaultMinGrade <= 20))
+        && (!('cycleGoalAverage' in s) || (s.cycleGoalAverage is number && s.cycleGoalAverage >= 0 && s.cycleGoalAverage <= 20))
+        && (!('cycleGoalLabel' in s) || (s.cycleGoalLabel is string && s.cycleGoalLabel.size() <= 80))
+        && (!('showSunday' in s) || s.showSunday is bool)
+        && (!('examWeekMode' in s) || s.examWeekMode is bool)
+        && (!('lastBackupAt' in s) || (s.lastBackupAt is string && s.lastBackupAt.size() <= 32))
+        && (!('birthdayNotifiedKeys' in s) || isValidStringList(s.birthdayNotifiedKeys, 40));
+    }
+
+    // Validation Blueprint: UserWorkspaceProfile
+    function isValidUserWorkspaceProfile(data, userId) {
+      return data is map
+        && data.keys().hasAll(['ownerId', 'activeCycle', 'cycles', 'todoLists', 'settings', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'displayName', 'activeCycle', 'cycles', 'todoLists', 'settings', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+        && data.activeCycle is string
+        && data.activeCycle.size() >= 1
+        && data.activeCycle.size() <= 32
+        && isValidStringList(data.cycles, 30)
+        && isValidStringList(data.todoLists, 30)
+        && isValidSettingsMap(data.settings)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: WorkspaceSection
+    function isValidWorkspaceSection(data, userId, sectionId) {
+      return data is map
+        && data.keys().hasAll(['ownerId', 'sectionKey', 'data', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'sectionKey', 'data', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isValidSectionId(data.sectionKey)
+        && data.sectionKey == sectionId
+        && data.data is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Master Gate helper: Parent workspace exists and belongs to the signed-in user
+    function hasParentWorkspace(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId))
+        && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+    }
+
+    // 3. Collection: /users/{userId}
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserWorkspaceProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserWorkspaceProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update workspace profile / settings / cycles / todoLists
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'activeCycle',
+            'cycles',
+            'todoLists',
+            'settings',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // 4. Subcollection: /users/{userId}/sections/{sectionId}
+      match /sections/{sectionId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidSectionId(sectionId)
+          && hasParentWorkspace(userId);
+
+        allow list: if isOwner(userId)
+          && isValidId(userId)
+          && resource.data.ownerId == request.auth.uid
+          && hasParentWorkspace(userId);
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidSectionId(sectionId)
+          && isValidWorkspaceSection(incoming(), userId, sectionId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentWorkspace(userId);
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidSectionId(sectionId)
+          && isValidWorkspaceSection(incoming(), userId, sectionId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().sectionKey == existing().sectionKey
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action: Sync section payload
+            incoming().diff(existing()).affectedKeys().hasOnly(['data', 'updatedAt'])
+          )
+          && hasParentWorkspace(userId);
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidSectionId(sectionId)
+          && hasParentWorkspace(userId);
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Nauvia — Fabricio Space",
+  "description": "Espacio universitario integral para estudiantes en Perú: cursos, sílabos con IA, simulador de notas 0–20, gastos en soles, pasajes, cumpleaños, salud, horario, exámenes y calendario.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

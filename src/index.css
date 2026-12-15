@@ -1,0 +1,524 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   1. NAUVIA (Claro 1 — Studio Alabaster & Architectural Ink)
+   ========================================================= */
+:root,
+[data-theme="nauvia"] {
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system, sans-serif;
+  --bg: #f6f7f9;
+  --bg-pattern: none;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-alt: #f0f2f6;
+  --surface-hover: #e7eaf0;
+  --sidebar-bg: rgba(252, 252, 254, 0.92);
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --text: #101218;
+  --text-muted: #525866;
+  --text-soft: #818898;
+  --border: rgba(16, 18, 24, 0.085);
+  --border-strong: rgba(16, 18, 24, 0.16);
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(29, 78, 216, 0.085);
+  --accent-text: #1d4ed8;
+  --success: #157a3c;
+  --success-bg: rgba(21, 122, 60, 0.1);
+  --warning: #b25309;
+  --warning-bg: rgba(178, 83, 9, 0.1);
+  --danger: #c8232c;
+  --danger-bg: rgba(200, 35, 44, 0.1);
+  --shadow-card: 0 1px 2px rgba(16, 18, 24, 0.035), 0 4px 12px -4px rgba(16, 18, 24, 0.04);
+  --shadow-card-hover: 0 2px 6px rgba(16, 18, 24, 0.05), 0 10px 22px -10px rgba(16, 18, 24, 0.09);
+  --shadow-btn: 0 1px 2px rgba(16, 18, 24, 0.05);
+  --shadow-float: 0 16px 40px -10px rgba(16, 18, 24, 0.16), 0 2px 8px rgba(16, 18, 24, 0.06);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --radius-card: 16px;
+  --radius-sub: 12px;
+  --radius-control: 10px;
+  color-scheme: light;
+}
+
+/* =========================================================
+   2. PAPEL CÁLIDO (Claro 2 — Tactile Cotton Notebook Paper)
+   ========================================================= */
+[data-theme="papel"] {
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --bg: #f1e9da;
+  --surface: #fcf9f2;
+  --surface-elevated: #fffdf8;
+  --surface-alt: #f2ebdc;
+  --surface-hover: #e8dec9;
+  --sidebar-bg: rgba(250, 245, 234, 0.92);
+  --header-bg: rgba(252, 248, 239, 0.9);
+  --text: #221f19;
+  --text-muted: #5b5447;
+  --text-soft: #817867;
+  --border: rgba(94, 76, 48, 0.14);
+  --border-strong: rgba(94, 76, 48, 0.25);
+  --accent: #165c3e;
+  --accent-hover: #104830;
+  --accent-fg: #fdfaf3;
+  --accent-soft: rgba(22, 92, 62, 0.1);
+  --accent-text: #145338;
+  --success: #165c3e;
+  --success-bg: rgba(22, 92, 62, 0.11);
+  --warning: #9c590a;
+  --warning-bg: rgba(156, 89, 10, 0.12);
+  --danger: #b42318;
+  --danger-bg: rgba(180, 35, 24, 0.1);
+  --shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 1px 2px rgba(72, 54, 30, 0.06),
+    0 6px 16px -8px rgba(72, 54, 30, 0.09),
+    0 2px 0 -1px rgba(244, 237, 223, 0.92),
+    0 3px 0 -1px rgba(94, 76, 48, 0.1);
+  --shadow-card-hover:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 3px 8px rgba(72, 54, 30, 0.08),
+    0 12px 24px -10px rgba(72, 54, 30, 0.13),
+    0 3px 0 -1px rgba(244, 237, 223, 0.95),
+    0 4px 0 -1px rgba(94, 76, 48, 0.13);
+  --shadow-btn: 0 1px 2px rgba(72, 54, 30, 0.07);
+  --shadow-float: 0 18px 40px -12px rgba(58, 43, 22, 0.2), 0 2px 6px rgba(58, 43, 22, 0.08);
+  --card-inset: inset 0 1px 0 rgba(255, 253, 248, 0.9);
+  --radius-card: 14px;
+  --radius-sub: 10px;
+  --radius-control: 9px;
+  color-scheme: light;
+}
+
+/* =========================================================
+   3. NEGRO (Oscuro 1 — Refined Obsidian Carbon)
+   ========================================================= */
+[data-theme="negro"] {
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system, sans-serif;
+  --bg: #090b10;
+  --surface: #11141c;
+  --surface-elevated: #161a24;
+  --surface-alt: #171c26;
+  --surface-hover: #1f2634;
+  --sidebar-bg: rgba(13, 16, 23, 0.94);
+  --header-bg: rgba(15, 19, 27, 0.88);
+  --text: #f3f6fb;
+  --text-muted: #9fa9bd;
+  --text-soft: #717d94;
+  --border: rgba(243, 246, 251, 0.085);
+  --border-strong: rgba(243, 246, 251, 0.165);
+  --accent: #38bdf8;
+  --accent-hover: #5ccbfb;
+  --accent-fg: #04111c;
+  --accent-soft: rgba(56, 189, 248, 0.13);
+  --accent-text: #7dd3fc;
+  --success: #4ade80;
+  --success-bg: rgba(74, 222, 128, 0.14);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.14);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 12px 30px -10px rgba(0, 0, 0, 0.68);
+  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 22px 52px -10px rgba(0, 0, 0, 0.74);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --radius-card: 16px;
+  --radius-sub: 12px;
+  --radius-control: 10px;
+  color-scheme: dark;
+}
+
+/* =========================================================
+   4. AZUL OSCURO (Oscuro 2 — Deep Marine Sapphire)
+   ========================================================= */
+[data-theme="azul"] {
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system, sans-serif;
+  --bg: #060f1d;
+  --surface: #0c192d;
+  --surface-elevated: #10213b;
+  --surface-alt: #132541;
+  --surface-hover: #1a3154;
+  --sidebar-bg: rgba(9, 20, 38, 0.94);
+  --header-bg: rgba(12, 25, 45, 0.88);
+  --text: #f2f7fd;
+  --text-muted: #a1b7d6;
+  --text-soft: #748fb5;
+  --border: rgba(226, 240, 255, 0.095);
+  --border-strong: rgba(226, 240, 255, 0.19);
+  --accent: #06d6f5;
+  --accent-hover: #3be1fa;
+  --accent-fg: #031220;
+  --accent-soft: rgba(6, 214, 245, 0.14);
+  --accent-text: #67e8f9;
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.15);
+  --danger: #fb7185;
+  --danger-bg: rgba(251, 113, 133, 0.15);
+  --shadow-card: 0 1px 0 rgba(160, 215, 255, 0.055) inset, 0 10px 28px -12px rgba(2, 8, 22, 0.65);
+  --shadow-card-hover: 0 1px 0 rgba(160, 215, 255, 0.095) inset, 0 14px 34px -10px rgba(2, 8, 22, 0.78);
+  --shadow-btn: 0 1px 2px rgba(2, 8, 22, 0.45);
+  --shadow-float: 0 24px 54px -10px rgba(2, 7, 20, 0.8);
+  --card-inset: inset 0 1px 0 rgba(160, 215, 255, 0.065);
+  --radius-card: 16px;
+  --radius-sub: 12px;
+  --radius-control: 10px;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-ui);
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    position: relative;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Optical compensation in dark modes */
+  html.dark body {
+    letter-spacing: 0.006em;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.012em;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+/* =========================================================
+   TACTILE PAPER EFFECT LAYER (Active ONLY in data-theme="papel")
+   - Subtle Midori notebook dot-grid on background canvas
+   - Ultra-fine organic cotton fiber SVG grain overlay
+   - Subtle warm vignette + paper sheet texture inside cards
+   ========================================================= */
+[data-theme="papel"] body {
+  background-color: #f1e9da;
+  background-image:
+    radial-gradient(rgba(112, 91, 62, 0.17) 1px, transparent 1px),
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 252, 244, 0.65), transparent 72%),
+    linear-gradient(180deg, #f3ecde 0%, #ede3d0 100%);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Organic paper grain (pure inline SVG data URI, zero network requests) */
+[data-theme="papel"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.055;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Tactile cotton sheet sheen on cards in Papel mode */
+[data-theme="papel"] .nv-card {
+  background-image:
+    linear-gradient(180deg, rgba(255, 254, 250, 0.85) 0%, rgba(251, 246, 235, 0.92) 100%);
+  border-color: rgba(102, 82, 54, 0.16);
+}
+
+[data-theme="papel"] .nv-subpanel {
+  background-color: rgba(242, 234, 218, 0.68);
+  border-color: rgba(102, 82, 54, 0.12);
+}
+
+[data-theme="papel"] h1 {
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+[data-theme="papel"] h2 {
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+/* Subtle top ambient sheen on Nauvia & Dark themes */
+[data-theme="nauvia"] body {
+  background-image: radial-gradient(ellipse 80% 42% at 50% -12%, rgba(29, 78, 216, 0.04), transparent 68%);
+  background-attachment: fixed;
+}
+
+[data-theme="azul"] body {
+  background-image: radial-gradient(ellipse 75% 42% at 60% -10%, rgba(6, 214, 245, 0.065), transparent 68%);
+  background-attachment: fixed;
+}
+
+[data-theme="negro"] body {
+  background-image: radial-gradient(ellipse 70% 38% at 50% -12%, rgba(56, 189, 248, 0.045), transparent 68%);
+  background-attachment: fixed;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* =========================================================
+   CORE ARCHITECTURAL SURFACES (Apartados / Panels)
+   ========================================================= */
+.nv-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nv-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.nv-subpanel {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sub);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.nv-sidebar {
+  background-color: var(--sidebar-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border);
+}
+
+.nv-header-bar {
+  background-color: var(--header-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Paper-specific preview swatch texture (used in Settings theme card) */
+.nv-paper-swatch {
+  background-color: #f1e9da;
+  background-image:
+    radial-gradient(rgba(112, 91, 62, 0.24) 1px, transparent 1px),
+    linear-gradient(180deg, #f4eddf 0%, #ebe0cb 100%);
+  background-size: 12px 12px, 100% 100%;
+}
+
+/* =========================================================
+   CRAFTED CONTROLS: Inputs, Buttons, Segmented Trays
+   ========================================================= */
+.nv-input {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  padding: 0.54rem 0.85rem;
+  font-size: 0.875rem;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(16, 18, 24, 0.03);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+html.dark .nv-input {
+  background-color: var(--surface-alt);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.nv-input:hover:not(:focus) {
+  border-color: var(--text-soft);
+}
+
+.nv-input:focus {
+  border-color: var(--accent);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.nv-textarea {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sub);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.875rem;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(16, 18, 24, 0.03);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+html.dark .nv-textarea {
+  background-color: var(--surface-alt);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.nv-textarea:focus {
+  border-color: var(--accent);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.nv-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background-color 140ms ease, transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, opacity 140ms ease;
+}
+
+.nv-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  box-shadow: 0 3px 10px -3px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.nv-btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.nv-btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 110ms cubic-bezier(0.16, 1, 0.3, 1), color 140ms ease;
+}
+
+.nv-btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-alt);
+  border-color: var(--text-soft);
+}
+
+.nv-btn-secondary:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.nv-btn-ghost {
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nv-btn-ghost:hover:not(:disabled) {
+  background-color: var(--surface-alt);
+  color: var(--text);
+}
+
+/* Architectural Segmented Control Tray */
+.nv-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.nv-seg-btn {
+  border-radius: 8px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.nv-seg-btn:hover {
+  color: var(--text);
+}
+
+.nv-seg-btn-active {
+  background-color: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(16, 18, 24, 0.08), 0 0 0 1px var(--border);
+}
+
+html.dark .nv-seg-btn-active {
+  background-color: var(--surface-elevated);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border-strong);
+}
+
+/* Crisp Architectural Section Divider */
+.nv-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Focus visible accessibility ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

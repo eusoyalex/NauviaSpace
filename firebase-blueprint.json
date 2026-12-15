@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "UserWorkspaceProfile": {
+      "title": "UserWorkspaceProfile",
+      "description": "Private user workspace metadata, cycle list, todo lists, and theme/app settings owned strictly by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the workspace owner."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "User display name from Google profile."
+        },
+        "activeCycle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Currently selected academic cycle (e.g. 2026-I or Todos)."
+        },
+        "cycles": {
+          "type": "array",
+          "description": "Bounded list of academic cycle names (max 30)."
+        },
+        "todoLists": {
+          "type": "array",
+          "description": "Bounded list of personal To-Do list names (max 30)."
+        },
+        "settings": {
+          "type": "object",
+          "description": "User settings map (theme, spaceName, defaultMinGrade, cycleGoalAverage, etc.)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on initial workspace creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every profile sync."
+        }
+      },
+      "required": ["ownerId", "activeCycle", "cycles", "todoLists", "settings", "createdAt", "updatedAt"]
+    },
+    "WorkspaceSection": {
+      "title": "WorkspaceSection",
+      "description": "A partitioned domain section of the user's private Nauvia workspace (courses, expenses, birthdays, body, health, exams, tasks, todos, or pomodoro).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the parent user document."
+        },
+        "sectionKey": {
+          "type": "string",
+          "enum": ["courses", "expenses", "birthdays", "body", "health", "exams", "tasks", "todos", "pomodoro"],
+          "description": "Immutable identifier matching the document ID."
+        },
+        "data": {
+          "type": "object",
+          "description": "Native Firestore map storing the section's structured state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set when this section document is first synced."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated whenever this section changes."
+        }
+      },
+      "required": ["ownerId", "sectionKey", "data", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspaceProfile" },
+      "description": "Owner-only root workspace profile document."
+    },
+    "/users/{userId}/sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSection" },
+      "description": "Owner-only partitioned workspace section documents synced across PC and mobile."
+    }
+  }
+}
