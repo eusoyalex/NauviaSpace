@@ -5,7 +5,6 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
 import { extractText } from "unpdf";
-import { createServer as createViteServer } from "vite";
 import {
   normalizeSyllabusText,
   parseFormulaBlockToEvaluations,
@@ -239,7 +238,7 @@ function verifyAndMergeWithDeterministic(
   };
 }
 
-async function startServer() {
+export function createApiApp() {
   const app = express();
   app.use(express.json({ limit: "16mb" }));
 
@@ -1498,8 +1497,14 @@ async function startServer() {
     }
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApiApp();
   const isProd = process.env.NODE_ENV === "production";
   if (!isProd) {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -1524,4 +1529,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
