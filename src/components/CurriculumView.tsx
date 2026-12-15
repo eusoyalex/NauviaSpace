@@ -343,8 +343,18 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           forceAI,
         }),
       });
-      const json = await res.json();
-      if (!res.ok) {
+      const rawResp = await res.text();
+      let json: { data?: ParsedCurriculumPreview; source?: string; durationMs?: number; error?: string } = {};
+      try {
+        json = rawResp ? JSON.parse(rawResp) : {};
+      } catch {
+        throw new Error(
+          res.status === 413
+            ? "El PDF supera el límite de tamaño del servidor (4 MB). Intenta comprimirlo antes de subirlo."
+            : `El servidor devolvió un error inesperado (${res.status}). Intenta nuevamente.`
+        );
+      }
+      if (!res.ok || !json.data) {
         throw new Error(json?.error || "No se pudo leer el PDF del plan de estudios.");
       }
       setPreview({

@@ -1,5 +1,5 @@
-import type { ParsedSyllabus } from "../types";
-import { addDaysISO, todayISO } from "./helpers";
+import type { ParsedSyllabus } from "../types.ts";
+import { addDaysISO, todayISO } from "./helpers.ts";
 
 const SPANISH_MONTHS: Record<string, number> = {
   enero: 1,
@@ -931,17 +931,36 @@ export async function analyzeSyllabusWithAPI(params: {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(params),
     });
-    const json = await res.json();
+    const rawTextResp = await res.text();
+    let json: Record<string, unknown> = {};
+    try {
+      json = rawTextResp ? (JSON.parse(rawTextResp) as Record<string, unknown>) : {};
+    } catch {
+      return {
+        data: null,
+        error:
+          res.status === 413
+            ? "El archivo PDF es demasiado grande para el servidor (límite 4 MB). Intenta comprimirlo o pegar el texto."
+            : `El servidor devolvió un error inesperado (${res.status}). Intenta de nuevo en unos segundos.`,
+        canUseLocalFallback: Boolean(params.rawText && params.rawText.trim().length > 20),
+      };
+    }
     if (!res.ok) {
       return {
         data: null,
-        error: json?.error || "Error al conectar con el servidor de análisis.",
+        error:
+          typeof json.error === "string"
+            ? json.error
+            : "Error al conectar con el servidor de análisis.",
         canUseLocalFallback: Boolean(params.rawText && params.rawText.trim().length > 20),
       };
     }
     return {
-      data: { ...(json.data as ParsedSyllabus), source: json.source || "gemini" },
-      durationMs: json.durationMs,
+      data: {
+        ...(json.data as ParsedSyllabus),
+        source: (json.source as "gemini" | "local") || "gemini",
+      },
+      durationMs: typeof json.durationMs === "number" ? json.durationMs : undefined,
     };
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Error de red al analizar el sílabo.";

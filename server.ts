@@ -1504,7 +1504,8 @@ async function startServer() {
   const app = createApiApp();
   const isProd = process.env.NODE_ENV === "production";
   if (!isProd) {
-    const { createServer: createViteServer } = await import("vite");
+    const vitePkg = "vite";
+    const { createServer: createViteServer } = await import(/* @vite-ignore */ vitePkg);
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",

@@ -1,4 +1,4 @@
-import { createApiApp } from "../server.ts";
+import { createApiApp } from "./_server.mjs";
 
 const app = createApiApp();
 
